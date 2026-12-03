@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PhishCheck</string>
+    <string name="lang_code">de</string>
+    <string name="tagline">Phishing oder echt? Trainiere deinen Blick für Betrugsnachrichten.</string>
+    <string name="intro">Du bekommst %1$d Mails und SMS. Entscheide jeweils: Phishing oder echt? Nach jeder Antwort erfährst du, woran man es erkennt.</string>
+    <string name="fictional_note">Alle Firmen, Personen und Adressen in dieser App sind erfunden.</string>
+    <string name="start">Quiz starten</string>
+    <string name="privacy">Datenschutzerklärung</string>
+    <string name="question_counter">Nachricht %1$d von %2$d</string>
+    <string name="answer_phishing">Phishing</string>
+    <string name="answer_real">Echt</string>
+    <string name="correct">Richtig!</string>
+    <string name="wrong">Leider falsch.</string>
+    <string name="was_phishing">Diese Nachricht ist Phishing.</string>
+    <string name="was_real">Diese Nachricht ist echt.</string>
+    <string name="next">Weiter</string>
+    <string name="show_result">Ergebnis anzeigen</string>
+    <string name="result_title">Dein Ergebnis</string>
+    <string name="result_score">%1$d von %2$d richtig</string>
+    <string name="result_great">Stark! Betrüger haben es bei dir schwer.</string>
+    <string name="result_good">Gut gemacht! Ein paar Tricks sind noch durchgerutscht.</string>
+    <string name="result_low">Betrüger sind geschickt. Lies dir die Erklärungen durch und versuch es nochmal!</string>
+    <string name="tips_title">Goldene Regeln</string>
+    <string name="tip_1">Nie über einen Link in einer Nachricht einloggen. Öffne die App oder tippe die Adresse selbst ein.</string>
+    <string name="tip_2">Zeitdruck, Drohungen oder Gewinne sind Warnzeichen.</string>
+    <string name="tip_3">Prüfe Absenderadresse und Link Buchstabe für Buchstabe.</string>
+    <string name="tip_4">Unsicher? Kontaktiere die Firma oder Person über einen Weg, den du schon kennst.</string>
+    <string name="play_again">Nochmal spielen</string>
+    <string name="home">Startseite</string>
+    <string name="channel_mail">E-Mail</string>
+    <string name="channel_sms">SMS</string>
+    <string name="from">Von</string>
+    <string name="subject">Betreff</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.PhishCheck" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/bg_light</item>
+    </style>
+    <color name="bg_light">#FFF5F7FB</color>
+    <color name="bg_dark">#FF0B1220</color>
+    <color name="ic_bg">#FF1E3A8A</color>
+</resources>

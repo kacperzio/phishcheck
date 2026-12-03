@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PhishCheck</string>
+    <string name="lang_code">en</string>
+    <string name="tagline">Phishing or real? Train your eye for scam messages.</string>
+    <string name="intro">You will see %1$d emails and text messages. Decide for each one: phishing or real? After every answer you learn which clues give it away.</string>
+    <string name="fictional_note">All companies, people and addresses in this app are made up.</string>
+    <string name="start">Start quiz</string>
+    <string name="privacy">Privacy policy</string>
+    <string name="question_counter">Message %1$d of %2$d</string>
+    <string name="answer_phishing">Phishing</string>
+    <string name="answer_real">Real</string>
+    <string name="correct">Correct!</string>
+    <string name="wrong">Not quite.</string>
+    <string name="was_phishing">This message is phishing.</string>
+    <string name="was_real">This message is real.</string>
+    <string name="next">Next</string>
+    <string name="show_result">Show result</string>
+    <string name="result_title">Your result</string>
+    <string name="result_score">%1$d of %2$d correct</string>
+    <string name="result_great">Excellent! Scammers will have a hard time with you.</string>
+    <string name="result_good">Good job! A few tricks still got past you.</string>
+    <string name="result_low">Scammers are good at this. Read the explanations and try again!</string>
+    <string name="tips_title">Golden rules</string>
+    <string name="tip_1">Never log in through a link in a message. Open the app or type the address yourself.</string>
+    <string name="tip_2">Time pressure, threats or prizes are warning signs.</string>
+    <string name="tip_3">Check the sender address and the link letter by letter.</string>
+    <string name="tip_4">Unsure? Contact the company or person through a channel you already know.</string>
+    <string name="play_again">Play again</string>
+    <string name="home">Home</string>
+    <string name="channel_mail">Email</string>
+    <string name="channel_sms">Text message</string>
+    <string name="from">From</string>
+    <string name="subject">Subject</string>
+</resources>
