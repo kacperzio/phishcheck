@@ -17,4 +17,4 @@ Phishing or real? A small offline quiz app for Android (German + English) that t
 
 ## Privacy policy
 
-Served via GitHub Pages from `docs/`: https://kacperzio.github.io/phishcheck/
+Served via GitHub Pages from `docs/`: https://kacperzio.github.io/phishcheck/datenschutz.html

@@ -85,7 +85,7 @@ All companies, people and addresses in the examples are fictional. The tricks be
 
 ## 3. Antworten für die Play Console (App-Inhalte)
 
-**Datenschutzerklärung:** https://kacperzio.github.io/phishcheck/
+**Datenschutzerklärung:** https://kacperzio.github.io/phishcheck/datenschutz.html
 
 **App-Zugriff:** Alle Funktionen ohne Einschränkungen verfügbar (kein Login).
 

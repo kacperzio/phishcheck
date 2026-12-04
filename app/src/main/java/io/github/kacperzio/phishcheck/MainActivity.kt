@@ -60,7 +60,7 @@ import androidx.compose.ui.unit.sp
 
 private const val ROUND_SIZE = 10
 private const val PHISHING_PER_ROUND = 6
-private const val PRIVACY_URL = "https://kacperzio.github.io/phishcheck/"
+private const val PRIVACY_URL = "https://kacperzio.github.io/phishcheck/datenschutz.html"
 
 private val Navy = Color(0xFF1E3A8A)
 private val NavyLight = Color(0xFF93B4FF)
