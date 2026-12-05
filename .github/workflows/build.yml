@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -49,6 +49,20 @@ jobs:
             app/build/outputs/bundle/release/*.aab
             app/build/outputs/apk/release/*.apk
           if-no-files-found: error
+
+      - name: Publish release (direct .aab/.apk download)
+        if: env.PHISHCHECK_KEYSTORE != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp app/build/outputs/bundle/release/app-release.aab "PhishCheck-1.0.${{ github.run_number }}.aab"
+          cp app/build/outputs/apk/release/app-release.apk "PhishCheck-1.0.${{ github.run_number }}.apk"
+          gh release create "v1.0.${{ github.run_number }}" \
+            "PhishCheck-1.0.${{ github.run_number }}.aab" \
+            "PhishCheck-1.0.${{ github.run_number }}.apk" \
+            --title "PhishCheck 1.0.${{ github.run_number }}" \
+            --notes "Automatischer Build. Die .aab-Datei in die Play Console hochladen, die .apk zum direkten Testen." \
+            --target "${{ github.sha }}"
 
       - name: Remove key file
         if: always()
