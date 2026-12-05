@@ -118,7 +118,7 @@ private enum class Screen { START, QUIZ, RESULT }
 
 @Composable
 private fun PhishCheckApp(dark: Boolean) {
-    val german = stringResource(R.string.lang_code) == "de"
+    val lang = stringResource(R.string.lang_code)
 
     var screen by rememberSaveable { mutableStateOf(Screen.START) }
     var round by rememberSaveable { mutableStateOf(newRound()) }
@@ -153,7 +153,7 @@ private fun PhishCheckApp(dark: Boolean) {
                     message = ALL_MESSAGES[round[index]],
                     number = index + 1,
                     total = round.size,
-                    german = german,
+                    lang = lang,
                     dark = dark,
                     answer = answer,
                     onAnswer = { saidPhishing ->
@@ -182,6 +182,11 @@ private fun PhishCheckApp(dark: Boolean) {
 @Composable
 private fun ColumnScope.StartScreen(onStart: () -> Unit) {
     val context = LocalContext.current
+    val privacyUrl = when (stringResource(R.string.lang_code)) {
+        "de" -> PRIVACY_URL
+        "ru" -> "$PRIVACY_URL#ru"
+        else -> "$PRIVACY_URL#en"
+    }
     Spacer(Modifier.height(32.dp))
     Box(
         modifier = Modifier
@@ -225,7 +230,7 @@ private fun ColumnScope.StartScreen(onStart: () -> Unit) {
     )
     TextButton(
         onClick = {
-            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(PRIVACY_URL)))
+            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(privacyUrl)))
         },
         modifier = Modifier.align(Alignment.CenterHorizontally)
     ) {
@@ -238,7 +243,7 @@ private fun ColumnScope.QuizScreen(
     message: QuizMessage,
     number: Int,
     total: Int,
-    german: Boolean,
+    lang: String,
     dark: Boolean,
     answer: Boolean?,
     onAnswer: (Boolean) -> Unit,
@@ -258,7 +263,7 @@ private fun ColumnScope.QuizScreen(
     )
     Spacer(Modifier.height(16.dp))
 
-    MessageCard(message, german)
+    MessageCard(message, lang)
 
     Spacer(Modifier.height(20.dp))
 
@@ -296,7 +301,7 @@ private fun ColumnScope.QuizScreen(
                     fontWeight = FontWeight.SemiBold
                 )
                 Spacer(Modifier.height(8.dp))
-                Text(message.explanation.get(german), style = MaterialTheme.typography.bodyLarge)
+                Text(message.explanation.get(lang), style = MaterialTheme.typography.bodyLarge)
             }
         }
         Spacer(Modifier.height(16.dp))
@@ -310,7 +315,7 @@ private fun ColumnScope.QuizScreen(
 }
 
 @Composable
-private fun MessageCard(message: QuizMessage, german: Boolean) {
+private fun MessageCard(message: QuizMessage, lang: String) {
     val isMail = message.channel == Channel.MAIL
     Card(
         modifier = Modifier.fillMaxWidth(),
@@ -327,14 +332,14 @@ private fun MessageCard(message: QuizMessage, german: Boolean) {
             )
             Spacer(Modifier.height(10.dp))
             Text(
-                stringResource(R.string.from) + ": " + message.sender.get(german),
+                stringResource(R.string.from) + ": " + message.sender.get(lang),
                 fontFamily = FontFamily.Monospace,
                 fontSize = 14.sp
             )
             message.subject?.let {
                 Spacer(Modifier.height(4.dp))
                 Text(
-                    stringResource(R.string.subject) + ": " + it.get(german),
+                    stringResource(R.string.subject) + ": " + it.get(lang),
                     fontWeight = FontWeight.SemiBold
                 )
             }
@@ -342,7 +347,7 @@ private fun MessageCard(message: QuizMessage, german: Boolean) {
             HorizontalDivider()
             Spacer(Modifier.height(10.dp))
             if (isMail) {
-                Text(message.body.get(german), style = MaterialTheme.typography.bodyLarge)
+                Text(message.body.get(lang), style = MaterialTheme.typography.bodyLarge)
             } else {
                 Box(
                     Modifier
@@ -352,7 +357,7 @@ private fun MessageCard(message: QuizMessage, german: Boolean) {
                         )
                         .padding(12.dp)
                 ) {
-                    Text(message.body.get(german), style = MaterialTheme.typography.bodyLarge)
+                    Text(message.body.get(lang), style = MaterialTheme.typography.bodyLarge)
                 }
             }
         }

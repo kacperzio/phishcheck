@@ -1,6 +1,6 @@
 # PhishCheck 🎣
 
-Phishing or real? A small offline quiz app for Android (German + English) that trains you to spot scam emails and text messages.
+Phishing or real? A small offline quiz app for Android (German, English, Russian) that trains you to spot scam emails and text messages.
 
 - Kotlin + Jetpack Compose, no permissions, no tracking, no ads
 - 30 example messages from fictional companies, 10 random per round

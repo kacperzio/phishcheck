@@ -2,7 +2,11 @@ package io.github.kacperzio.phishcheck
 
 /** Text in German and English. */
 data class L(val de: String, val en: String = de) {
-    fun get(german: Boolean) = if (german) de else en
+    fun get(lang: String): String = when (lang) {
+        "de" -> de
+        "ru" -> RU_TEXTS[de] ?: en
+        else -> en
+    }
 }
 
 enum class Channel { MAIL, SMS }

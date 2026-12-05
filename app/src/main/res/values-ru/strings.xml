@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PhishCheck</string>
+    <string name="lang_code">ru</string>
+    <string name="tagline">Фишинг или правда? Научись распознавать мошеннические сообщения.</string>
+    <string name="intro">Тебя ждут %1$d писем и SMS. Реши для каждого: фишинг или настоящее? После каждого ответа ты узнаешь, по каким признакам это видно.</string>
+    <string name="fictional_note">Все компании, люди и адреса в этом приложении вымышлены.</string>
+    <string name="start">Начать викторину</string>
+    <string name="privacy">Политика конфиденциальности</string>
+    <string name="question_counter">Сообщение %1$d из %2$d</string>
+    <string name="answer_phishing">Фишинг</string>
+    <string name="answer_real">Настоящее</string>
+    <string name="correct">Верно!</string>
+    <string name="wrong">Не совсем.</string>
+    <string name="was_phishing">Это сообщение — фишинг.</string>
+    <string name="was_real">Это сообщение настоящее.</string>
+    <string name="next">Дальше</string>
+    <string name="show_result">Показать результат</string>
+    <string name="result_title">Твой результат</string>
+    <string name="result_score">%1$d из %2$d правильно</string>
+    <string name="result_great">Отлично! Мошенникам с тобой непросто.</string>
+    <string name="result_good">Хорошо! Но несколько уловок всё же проскользнули.</string>
+    <string name="result_low">Мошенники хитры. Прочитай объяснения и попробуй ещё раз!</string>
+    <string name="tips_title">Золотые правила</string>
+    <string name="tip_1">Никогда не входи в аккаунт по ссылке из сообщения. Открой приложение или набери адрес сам.</string>
+    <string name="tip_2">Спешка, угрозы и выигрыши — тревожные сигналы.</string>
+    <string name="tip_3">Проверяй адрес отправителя и ссылку буква за буквой.</string>
+    <string name="tip_4">Сомневаешься? Свяжись с компанией или человеком знакомым тебе способом.</string>
+    <string name="play_again">Играть ещё</string>
+    <string name="home">На главную</string>
+    <string name="channel_mail">Эл. почта</string>
+    <string name="channel_sms">SMS</string>
+    <string name="from">От</string>
+    <string name="subject">Тема</string>
+</resources>
