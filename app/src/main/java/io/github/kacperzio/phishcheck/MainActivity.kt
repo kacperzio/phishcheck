@@ -13,11 +13,11 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
@@ -217,7 +217,7 @@ private fun ColumnScope.StartScreen(onStart: () -> Unit) {
     Spacer(Modifier.height(32.dp))
     Button(
         onClick = onStart,
-        modifier = Modifier.fillMaxWidth().height(56.dp)
+        modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)
     ) {
         Text(stringResource(R.string.start), fontSize = 18.sp)
     }
@@ -268,17 +268,18 @@ private fun ColumnScope.QuizScreen(
     Spacer(Modifier.height(20.dp))
 
     if (answer == null) {
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        // Stacked vertically so long words (e.g. Russian) and large system fonts always fit.
+        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Button(
                 onClick = { onAnswer(true) },
                 colors = ButtonDefaults.buttonColors(containerColor = alarm),
-                modifier = Modifier.weight(1f).height(56.dp)
-            ) { Text("🚩 " + stringResource(R.string.answer_phishing), fontSize = 17.sp) }
+                modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)
+            ) { Text("🚩 " + stringResource(R.string.answer_phishing), fontSize = 17.sp, textAlign = TextAlign.Center) }
             Button(
                 onClick = { onAnswer(false) },
                 colors = ButtonDefaults.buttonColors(containerColor = safe),
-                modifier = Modifier.weight(1f).height(56.dp)
-            ) { Text("✅ " + stringResource(R.string.answer_real), fontSize = 17.sp) }
+                modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)
+            ) { Text("✅ " + stringResource(R.string.answer_real), fontSize = 17.sp, textAlign = TextAlign.Center) }
         }
     } else {
         val correct = answer == message.phishing
@@ -305,7 +306,7 @@ private fun ColumnScope.QuizScreen(
             }
         }
         Spacer(Modifier.height(16.dp))
-        Button(onClick = onNext, modifier = Modifier.fillMaxWidth().height(56.dp)) {
+        Button(onClick = onNext, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
             Text(
                 stringResource(if (number < total) R.string.next else R.string.show_result),
                 fontSize = 17.sp
@@ -417,11 +418,11 @@ private fun ColumnScope.ResultScreen(score: Int, total: Int, onAgain: () -> Unit
         }
     }
     Spacer(Modifier.height(24.dp))
-    Button(onClick = onAgain, modifier = Modifier.fillMaxWidth().height(56.dp)) {
+    Button(onClick = onAgain, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
         Text(stringResource(R.string.play_again), fontSize = 17.sp)
     }
     Spacer(Modifier.height(8.dp))
-    OutlinedButton(onClick = onHome, modifier = Modifier.fillMaxWidth().height(56.dp)) {
+    OutlinedButton(onClick = onHome, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
         Text(stringResource(R.string.home))
     }
 }
